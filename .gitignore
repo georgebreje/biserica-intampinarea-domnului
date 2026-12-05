@@ -1,0 +1,9 @@
+# Private reference assets; do not push without approval
+references/private/
+node_modules/
+.next/
+out/
+.env*
+!.env.example
+.vercel/
+*.tsbuildinfo
