@@ -152,12 +152,18 @@ export default function Home() {
           <h2 id="titlu-sponsorizari">Susține biserica prin sponsorizare</h2>
           <p>
             Firma ta poate sprijini ridicarea bisericii printr-o sponsorizare
-            în bani sau în bunuri. Descarcă modelul de contract și stabilește
+            în bani sau în bunuri. Descarcă contractul și stabilește
             împreună cu parohia detaliile sponsorizării înainte de semnare.
           </p>
-          <a className="textlink" href="/documente/model-contract-sponsorizare.docx" download>
-            Descarcă modelul de contract (Word)
-          </a>
+          <div>
+            <a
+              className="textlink"
+              href="/documente/contract-sponsorizare-parohie.docx"
+              download
+            >
+              Descarcă contractul cu datele parohiei (Word)
+            </a>
+          </div>
         </div>
       </section>
     </>

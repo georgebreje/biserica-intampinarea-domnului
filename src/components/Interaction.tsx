@@ -20,11 +20,43 @@ export function Provider({ children }: { children: React.ReactNode }) {
     [message, feedback] = useState("");
   const trigger = useRef<HTMLElement | null>(null);
   const d = parish.donation,
-    ready =
-      d.enabled &&
-      [d.beneficiary, d.iban, d.bank, d.currency, d.reference].every((v) =>
-        v?.trim(),
-      );
+    bankReady =
+      d.enabled && [d.beneficiary, d.iban, d.reference].every((v) => v?.trim()),
+    revolutIban = d.enabled ? d.revolutIban?.trim() : undefined,
+    mobile = d.enabled ? d.mobile?.trim() : undefined,
+    ready = Boolean(bankReady || revolutIban || mobile);
+  const account = (
+    title: string,
+    holder: string | null,
+    value: string,
+    clipboard: string,
+    action: string,
+    done: string,
+  ) => (
+    <div className="account">
+      <strong>{title}</strong>
+      {holder && (
+        <button
+          className="holder"
+          aria-label={`Copiază beneficiarul: ${holder}`}
+          onClick={() => copy(holder, "Beneficiar copiat")}
+        >
+          Beneficiar: {holder}
+        </button>
+      )}
+      <button
+        className="number"
+        aria-label={`${action}: ${value}`}
+        onClick={() => copy(clipboard, done)}
+      >
+        {value}
+      </button>
+      <button className="button compact" onClick={() => copy(clipboard, done)}>
+        <Copy size={14} />
+        {action}
+      </button>
+    </div>
+  );
   async function copy(value: string, label: string) {
     try {
       await navigator.clipboard.writeText(value);
@@ -59,55 +91,61 @@ export function Provider({ children }: { children: React.ReactNode }) {
             <Dialog.Title>Susține ridicarea bisericii</Dialog.Title>
             <Dialog.Description>
               {ready
-                ? "Puteți contribui prin transfer bancar, folosind datele oficiale ale parohiei."
+                ? "Puteți contribui folosind datele de mai jos. Apăsați pe număr sau pe beneficiar pentru a-l copia."
                 : pending}
             </Dialog.Description>
-            {ready && (
+            {bankReady &&
+              account(
+                "Cont IBAN",
+                d.beneficiary,
+                d.iban!,
+                d.iban!,
+                "Copiază IBAN-ul",
+                "IBAN copiat",
+              )}
+            {revolutIban &&
+              account(
+                "IBAN Revolut",
+                d.revolutBeneficiary,
+                revolutIban,
+                revolutIban,
+                "Copiază IBAN-ul",
+                "IBAN Revolut copiat",
+              )}
+            {mobile &&
+              account(
+                "BT Pay sau Revolut, pe numărul de telefon",
+                d.mobileHolder,
+                mobile,
+                mobile.replace(/\s/g, ""),
+                "Copiază numărul",
+                "Număr de telefon copiat",
+              )}
+            {ready ? (
               <>
-                <dl>
-                  {Object.entries({
-                    Beneficiar: d.beneficiary,
-                    "Cont IBAN": d.iban,
-                    Banca: d.bank,
-                    Moneda: d.currency,
-                    "Detalii transfer": d.reference,
-                  }).map(([k, v]) => (
-                    <div key={k}>
-                      <dt>{k}</dt>
-                      <dd>{v}</dd>
-                    </div>
-                  ))}
-                </dl>
+                <p>
+                  Detalii transfer: <strong>{d.reference}</strong>
+                </p>
+                <button
+                  className="secondary compact"
+                  onClick={() =>
+                    copy(
+                      d.reference!,
+                      "Detaliile transferului au fost copiate.",
+                    )
+                  }
+                >
+                  Copiază detaliile transferului
+                </button>
                 <p>
                   Transferul se efectuează direct din aplicația dumneavoastră
                   bancară.
                 </p>
               </>
-            )}
-            <button
-              disabled={!ready}
-              className="button"
-              onClick={() => copy(d.iban!, "IBAN copiat")}
-            >
-              <Copy size={16} />
-              Copiază IBAN-ul
-            </button>
-            {ready && (
-              <button
-                className="secondary"
-                onClick={() =>
-                  copy(d.reference!, "Detaliile transferului au fost copiate.")
-                }
-              >
-                Copiază detaliile transferului
-              </button>
-            )}
-            {ready && (
-              <button
-                className="secondary"
-                onClick={() => copy(d.beneficiary!, "Beneficiar copiat")}
-              >
-                Copiază beneficiarul
+            ) : (
+              <button disabled className="button compact">
+                <Copy size={14} />
+                Copiază IBAN-ul
               </button>
             )}
             <div role="status">{message}</div>

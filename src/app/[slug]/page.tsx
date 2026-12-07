@@ -15,7 +15,7 @@ const pages: Record<string, [string, string]> = {
   ],
   "informatii-donatii": [
     legal[2][1],
-    "Sprijinul pentru construirea viitorului lăcaș de cult se va putea oferi prin transfer bancar. Site-ul nu procesează plăți.",
+    "Sprijinul pentru construirea viitorului lăcaș de cult se poate oferi prin transfer bancar, BT Pay sau Revolut. Site-ul nu procesează plăți.",
   ],
 };
 type Props = { params: Promise<{ slug: string }> };

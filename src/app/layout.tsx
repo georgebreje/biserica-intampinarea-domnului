@@ -6,6 +6,7 @@ import {
   Navigation,
   DonationButton,
 } from "../components/Interaction";
+import WhatsAppButton from "../components/WhatsAppButton";
 import { description, legal, nav } from "../content/site";
 import { domain, parish, released } from "../config/parish";
 import "./globals.css";
@@ -125,6 +126,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               </div>
             </div>
           </footer>
+          <WhatsAppButton />
         </Provider>
         <script
           type="application/ld+json"

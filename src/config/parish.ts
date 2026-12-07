@@ -13,12 +13,16 @@ export const parish = {
   phone: unknown(),
   email: unknown(),
   priest,
+  whatsapp: "+40 740 215 774" as string | null,
   donation: {
-    enabled: false,
-    beneficiary: unknown(),
-    iban: unknown(),
-    bank: unknown(),
-    currency: unknown(),
+    enabled: true,
+    beneficiary: "PAROHIA ORTODOXA ORADEA NORD" as string | null,
+    iban: "RO37BTRLRONCRT0DI8589001" as string | null,
+    revolutIban: "RO61REVO0000105927792325" as string | null,
+    revolutBeneficiary: "MAXIM SERGIU" as string | null,
+    // BT Pay și Revolut, pe telefonul preotului paroh
+    mobile: "+40 740 215 774" as string | null,
+    mobileHolder: "Preot paroh Sergiu Maxim" as string | null,
     reference: "Donație construcție biserică",
   },
 };

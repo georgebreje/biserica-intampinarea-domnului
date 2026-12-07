@@ -341,11 +341,48 @@ footer {
 }
 .dialog {
   padding: 40px 22px 22px;
+  text-align: center;
 }
 .dialog button.secondary {
   margin-top: 8px;
 }
+.account {
+  margin: 20px 0;
+}
+.account strong {
+  display: block;
+}
+.holder,
+.number {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  color: var(--blue);
+  font-weight: 600;
+  text-align: inherit;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.dialog .compact {
+  min-height: 36px;
+  padding: 4px 12px;
+  gap: 6px;
+  font-size: 12px;
+}
+.dialog [role="status"] {
+  position: sticky;
+  bottom: 0;
+  background: white;
+  font-weight: 700;
+  color: var(--blue);
+}
 @media (min-width: 650px) {
+  .dialog {
+    text-align: left;
+  }
   .pastor .textlink {
     margin-inline: 0;
   }
@@ -489,4 +526,33 @@ footer {
     animation: none !important;
     scroll-behavior: auto !important;
   }
+}
+.dialog [role="status"]:not(:empty) {
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.whatsapp {
+  position: fixed;
+  right: calc(16px + env(safe-area-inset-right));
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #25d366;
+  color: white;
+  box-shadow: 0 4px 14px #20252b40;
+}
+.whatsapp svg {
+  width: 30px;
+  height: 30px;
+  fill: currentColor;
+}
+.whatsapp:focus-visible {
+  outline-color: var(--blue);
+}
+footer {
+  padding-bottom: 104px;
 }
