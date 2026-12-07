@@ -2,7 +2,7 @@
 import Image from "next/image";
 import { ChevronsLeftRight } from "lucide-react";
 import { useState, type CSSProperties } from "react";
-import { assets, caption } from "../content/site";
+import { assets }from "../content/site";
 export default function ArchitecturalVisionReveal() {
   const [split, setSplit] = useState(50);
   return (
@@ -50,7 +50,7 @@ export default function ArchitecturalVisionReveal() {
         <span>Viziunea noastră</span>
       </div>
       <figcaption>
-        Schiță artistică derivată din ilustrația conceptuală. {caption}
+        Schiță artistică derivată din ilustrația conceptuală.
       </figcaption>
     </figure>
   );

@@ -13,7 +13,7 @@ import ArchitecturalVisionReveal from "../components/ArchitecturalVisionReveal";
 import PriestMottoCarousel from "../components/PriestMottoCarousel";
 import Foundation from "../components/Foundation";
 import Entrance from "../components/Entrance";
-import { assets, caption, stages } from "../content/site";
+import { assets, stages } from "../content/site";
 import { domain, parish } from "../config/parish";
 export const metadata = domain
   ? { alternates: { canonical: "/" }, openGraph: { url: "/" } }
@@ -45,9 +45,7 @@ export default function Home() {
               height={941}
               sizes="(min-width: 900px) 57vw, 100vw"
               preload
-            />
-            <figcaption>{caption}</figcaption>
-          </figure>
+            />          </figure>
           <div className="hero-invite">
             <h2>Împreună zidim un lăcaș de credință.</h2>
             <DonationButton>Susține construcția</DonationButton>

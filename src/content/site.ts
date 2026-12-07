@@ -1,7 +1,5 @@
 export const description =
   "Descoperă proiectul Bisericii Ortodoxe Întâmpinarea Domnului din Oradea și află cum poți sprijini construirea noului lăcaș de cult.";
-export const caption =
-  "Ilustrație conceptuală generată cu inteligență artificială. Nu reprezintă un proiect de arhitectură aprobat. Aspectul final poate suferi modificări.";
 export const pending =
   "Datele bancare oficiale vor fi publicate după confirmarea lor de către parohie.";
 export const stages = [
