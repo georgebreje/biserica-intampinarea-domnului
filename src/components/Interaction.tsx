@@ -96,12 +96,22 @@ export function Provider({ children }: { children: React.ReactNode }) {
             </Dialog.Description>
             {bankReady &&
               account(
-                "Cont IBAN",
+                "Cont IBAN în lei (RON)",
                 d.beneficiary,
                 d.iban!,
                 d.iban!,
                 "Copiază IBAN-ul",
                 "IBAN copiat",
+              )}
+            {bankReady &&
+              d.ibanEur &&
+              account(
+                "Cont IBAN în euro (EUR)",
+                d.beneficiary,
+                d.ibanEur,
+                d.ibanEur,
+                "Copiază IBAN-ul",
+                "IBAN EUR copiat",
               )}
             {revolutIban &&
               account(

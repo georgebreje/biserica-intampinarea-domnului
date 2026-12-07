@@ -18,6 +18,7 @@ export const parish = {
     enabled: true,
     beneficiary: "PAROHIA ORTODOXA ORADEA NORD" as string | null,
     iban: "RO37BTRLRONCRT0DI8589001" as string | null,
+    ibanEur: "RO81BTRLEURCRT0DI8589001" as string | null,
     revolutIban: "RO61REVO0000105927792325" as string | null,
     revolutBeneficiary: "MAXIM SERGIU" as string | null,
     // BT Pay și Revolut, pe telefonul preotului paroh
