@@ -45,6 +45,7 @@ export function Provider({ children }: { children: React.ReactNode }) {
     clipboard: string,
     action: string,
     done: string,
+    cont: string,
   ) => (
     <div className="account">
       <strong>{title}</strong>
@@ -60,20 +61,24 @@ export function Provider({ children }: { children: React.ReactNode }) {
       <button
         className="number"
         aria-label={`${action}: ${value}`}
-        onClick={() => copy(clipboard, done)}
+        onClick={() => copy(clipboard, done, cont)}
       >
         {value}
       </button>
-      <button className="button compact" onClick={() => copy(clipboard, done)}>
+      <button
+        className="button compact"
+        onClick={() => copy(clipboard, done, cont)}
+      >
         <Copy size={14} />
         {action}
       </button>
     </div>
   );
-  async function copy(value: string, label: string) {
+  async function copy(value: string, label: string, cont?: string) {
     try {
       await navigator.clipboard.writeText(value);
       feedback(label);
+      if (cont) track("copiaza_iban", { cont });
     } catch {
       feedback("Selectați și copiați manual textul afișat.");
     }
@@ -115,6 +120,7 @@ export function Provider({ children }: { children: React.ReactNode }) {
                 d.iban!,
                 "Copiază IBAN-ul",
                 "IBAN copiat",
+                "iban-ron",
               )}
             {bankReady &&
               d.ibanEur &&
@@ -125,6 +131,7 @@ export function Provider({ children }: { children: React.ReactNode }) {
                 d.ibanEur,
                 "Copiază IBAN-ul",
                 "IBAN EUR copiat",
+                "iban-eur",
               )}
             {revolutIban &&
               account(
@@ -134,6 +141,7 @@ export function Provider({ children }: { children: React.ReactNode }) {
                 revolutIban,
                 "Copiază IBAN-ul",
                 "IBAN Revolut copiat",
+                "iban-revolut",
               )}
             {mobile &&
               account(
@@ -143,6 +151,7 @@ export function Provider({ children }: { children: React.ReactNode }) {
                 mobile.replace(/\s/g, ""),
                 "Copiază numărul",
                 "Număr de telefon copiat",
+                "telefon",
               )}
             {ready ? (
               <>

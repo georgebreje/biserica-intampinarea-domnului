@@ -116,8 +116,9 @@ export default function Analytics() {
           aria-label="Preferințe cookie-uri"
         >
           <p>
-            Dorim să folosim Google Analytics pentru a număra vizitele și
-            apăsările pe butoanele de donație și de descărcare a contractului.
+            Dorim să folosim Google Analytics pentru a număra vizitele,
+            apăsările pe butoanele de donație, copierea IBAN-ului și
+            descărcările contractului.
             Folosim aceste cookie-uri doar dacă sunteți de acord.{" "}
             <Link href="/politica-cookies">Detalii</Link>
           </p>
