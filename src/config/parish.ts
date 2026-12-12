@@ -36,3 +36,10 @@ export const routes = [
   "/politica-cookies",
   "/politica-de-confidentialitate",
 ];
+// Google Tag Manager → GA4 (G-GLKS2N1692). Se încarcă doar pe domeniile de mai jos
+// și doar după acordul vizitatorului.
+export const analytics = {
+  gtmId: "GTM-5MKVZJFR" as string | null,
+  measurementId: "G-GLKS2N1692",
+  hosts: ["bisericaortodoxaoradeanord.ro"],
+};

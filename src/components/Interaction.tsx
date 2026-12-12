@@ -5,11 +5,24 @@ import { Heart, Menu, X, Copy } from "lucide-react";
 import Link from "next/link";
 import { parish } from "../config/parish";
 import { nav, pending } from "../content/site";
+import { track } from "./Analytics";
 const Open = createContext<() => void>(() => {});
-export function DonationButton({ children }: { children: React.ReactNode }) {
+export function DonationButton({
+  children,
+  location,
+}: {
+  children: React.ReactNode;
+  location: string;
+}) {
   const open = useContext(Open);
   return (
-    <button className="button" onClick={open}>
+    <button
+      className="button"
+      onClick={() => {
+        track("click_doneaza", { locatie_buton: location });
+        open();
+      }}
+    >
       <Heart size={17} />
       {children}
     </button>

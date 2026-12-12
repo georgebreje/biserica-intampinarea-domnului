@@ -7,6 +7,7 @@ import {
   DonationButton,
 } from "../components/Interaction";
 import WhatsAppButton from "../components/WhatsAppButton";
+import Analytics, { CookieSettingsLink } from "../components/Analytics";
 import { description, legal, nav } from "../content/site";
 import { domain, parish, released } from "../config/parish";
 import "./globals.css";
@@ -87,7 +88,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <div className="wrap bar">
               <Identity />
               <Navigation />
-              <DonationButton>Donează</DonationButton>
+              <DonationButton location="antet">Donează</DonationButton>
             </div>
           </header>
           <main id="continut">{children}</main>
@@ -123,10 +124,12 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                     {label}
                   </Link>
                 ))}
+                <CookieSettingsLink />
               </div>
             </div>
           </footer>
           <WhatsAppButton />
+          <Analytics />
         </Provider>
         <script
           type="application/ld+json"

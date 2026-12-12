@@ -69,7 +69,9 @@ export default function Profile() {
             Vă invităm să fiți alături de noi în lucrarea de ridicare a
             Bisericii Ortodoxe „Întâmpinarea Domnului” din Oradea.
           </p>
-          <DonationButton>Susține construcția</DonationButton>
+          <DonationButton location="parintele-paroh">
+            Susține construcția
+          </DonationButton>
         </div>
       </section>
       <script

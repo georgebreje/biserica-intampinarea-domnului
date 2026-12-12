@@ -13,6 +13,7 @@ import ArchitecturalVisionReveal from "../components/ArchitecturalVisionReveal";
 import PriestMottoCarousel from "../components/PriestMottoCarousel";
 import Foundation from "../components/Foundation";
 import Entrance from "../components/Entrance";
+import ContractLink from "../components/ContractLink";
 import { assets, stages } from "../content/site";
 import { domain, parish } from "../config/parish";
 export const metadata = domain
@@ -45,10 +46,13 @@ export default function Home() {
               height={941}
               sizes="(min-width: 900px) 57vw, 100vw"
               preload
-            />          </figure>
+            />{" "}
+          </figure>
           <div className="hero-invite">
             <h2>Împreună zidim un lăcaș de credință.</h2>
-            <DonationButton>Susține construcția</DonationButton>
+            <DonationButton location="pagina-principala-sus">
+              Susține construcția
+            </DonationButton>
             <p>
               Cu credință, nădejde și binecuvântare, punem început unei noi
               biserici ortodoxe în Oradea.
@@ -139,7 +143,9 @@ export default function Home() {
             Orice sprijin, oricât de mic, poate contribui la împlinirea acestei
             lucrări.
           </p>
-          <DonationButton>Donează pentru biserică</DonationButton>
+          <DonationButton location="pagina-principala">
+            Donează pentru biserică
+          </DonationButton>
           <p>
             Vă mulțumim pentru fiecare gând bun, pentru fiecare rugăciune și
             pentru fiecare dar.
@@ -151,18 +157,14 @@ export default function Home() {
           <small className="eyebrow">Pentru firme și SRL-uri</small>
           <h2 id="titlu-sponsorizari">Susține biserica prin sponsorizare</h2>
           <p>
-            Firma ta poate sprijini ridicarea bisericii printr-o sponsorizare
-            în bani sau în bunuri. Descarcă contractul și stabilește
-            împreună cu parohia detaliile sponsorizării înainte de semnare.
+            Firma ta poate sprijini ridicarea bisericii printr-o sponsorizare în
+            bani sau în bunuri. Descarcă contractul și stabilește împreună cu
+            parohia detaliile sponsorizării înainte de semnare.
           </p>
           <div>
-            <a
-              className="textlink"
-              href="/documente/contract-sponsorizare-parohie.docx"
-              download
-            >
+            <ContractLink href="/documente/contract-sponsorizare-parohie.docx">
               Descarcă contractul cu datele parohiei (Word)
-            </a>
+            </ContractLink>
           </div>
         </div>
       </section>

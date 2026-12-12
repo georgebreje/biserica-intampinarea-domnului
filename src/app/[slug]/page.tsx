@@ -7,11 +7,11 @@ import { DonationButton } from "../../components/Interaction";
 const pages: Record<string, [string, string]> = {
   "politica-de-confidentialitate": [
     legal[0][1],
-    "Site-ul nu conține formulare și nu solicită date personale vizitatorilor. Informațiile despre operator, găzduire, eventualele jurnale tehnice și exercitarea drepturilor vor fi completate după confirmarea datelor oficiale.",
+    "Site-ul nu conține formulare și nu solicită date personale vizitatorilor. Doar dacă vă exprimați acordul în bannerul de cookie-uri, folosim Google Analytics 4, prin Google Tag Manager, pentru statistici de vizitare: paginile vizitate, apăsările pe butoanele „Donează” și descărcările contractului de sponsorizare, împreună cu date tehnice precum tipul dispozitivului, browserul și o localizare aproximativă. Furnizorul este Google Ireland Limited, iar datele pot fi transferate în afara UE în baza garanțiilor oferite de Google. Temeiul este consimțământul dumneavoastră, pe care îl puteți retrage oricând din „Setări cookie-uri”, în subsolul paginii. Informațiile despre operator, găzduire, eventualele jurnale tehnice și exercitarea drepturilor vor fi completate după confirmarea datelor oficiale.",
   ],
   "politica-cookies": [
     legal[1][1],
-    "Site-ul nu folosește module de analiză, publicitate sau urmărire. Fonturile și imaginile sunt servite local. Meniul și fereastra pentru donații își păstrează starea temporar, fără cookie-uri sau stocare locală.",
+    "Site-ul nu folosește cookie-uri de publicitate. Doar cu acordul dumneavoastră, încărcăm Google Tag Manager și Google Analytics 4, care setează cookie-urile _ga și _ga_* (păstrate până la 2 ani) pentru a număra vizitele și apăsările pe butoanele de donație și de descărcare a contractului. Alegerea dumneavoastră (acord sau refuz) se păstrează în stocarea locală a browserului. O puteți schimba oricând din „Setări cookie-uri”, în subsolul paginii; la retragerea acordului, cookie-urile _ga sunt șterse. Fonturile și imaginile sunt servite local.",
   ],
   "informatii-donatii": [
     legal[2][1],
@@ -52,7 +52,9 @@ export default async function Page({ params }: Props) {
         {slug === "informatii-donatii" && (
           <>
             {!parish.donation.enabled && <p>{pending}</p>}
-            <DonationButton>Susține construcția</DonationButton>
+            <DonationButton location="informatii-donatii">
+              Susține construcția
+            </DonationButton>
           </>
         )}
       </article>
