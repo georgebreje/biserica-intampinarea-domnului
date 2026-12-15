@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { domain, parish } from "../../config/parish";
 import { DonationButton } from "../../components/Interaction";
+import PhotoCarousel from "../../components/PhotoCarousel";
 const p = parish.priest;
 export const metadata = {
   title: {
@@ -32,8 +32,8 @@ export default function Profile() {
             O slujire întemeiată pe credință, responsabilitate și apropiere de
             oameni.
           </p>
-          {p.portrait && (
-            <Image src={p.portrait} alt={p.name} width={400} height={500} />
+          {p.photos.length > 0 && (
+            <PhotoCarousel photos={p.photos} label="Fotografii cu părintele" />
           )}
         </div>
       </section>

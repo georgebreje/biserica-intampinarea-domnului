@@ -2,7 +2,16 @@ export const priest = {
   name: "Preot Sergiu Vasile Maxim",
   displayName: "Pr. Sergiu Vasile Maxim",
   role: "Preot paroh — Parohia Ortodoxă „Întâmpinarea Domnului”, Oradea",
-  portrait: "/images/sergiu-vasile-maxim.webp",
+  photos: [
+    {
+      src: "/images/sergiu-vasile-maxim.webp",
+      alt: "Portretul preotului Sergiu Vasile Maxim",
+    },
+    {
+      src: "/images/sergiu-vasile-maxim-slujire.webp",
+      alt: "Preotul Sergiu Vasile Maxim, în veșminte aurii, citind din Evanghelie în timpul unei slujbe",
+    },
+  ],
   mottos: [
     "„Din credință zidim, prin jertfă înălțăm, pentru veșnicie dăruim.”",
     "„Nu construim doar o biserică. Construim o moștenire pentru veșnicie!”",

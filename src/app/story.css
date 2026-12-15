@@ -226,11 +226,24 @@ nav a,
 .pastor-inner > div {
   min-width: 0;
 }
-.pastor-inner img,
-.profile-hero img {
-  max-width: 100%;
-  height: auto;
+.gallery {
+  max-width: 400px;
+}
+.photos {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
   border-radius: 180px 180px 8px 8px;
+}
+.photos img {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
 }
 .pastor-heading {
   grid-column: 1 / -1;

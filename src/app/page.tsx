@@ -11,6 +11,7 @@ import {
 import { DonationButton } from "../components/Interaction";
 import ArchitecturalVisionReveal from "../components/ArchitecturalVisionReveal";
 import PriestMottoCarousel from "../components/PriestMottoCarousel";
+import PhotoCarousel from "../components/PhotoCarousel";
 import Foundation from "../components/Foundation";
 import Entrance from "../components/Entrance";
 import ContractLink from "../components/ContractLink";
@@ -113,12 +114,10 @@ export default function Home() {
             <h2>{priest.displayName}</h2>
             <p>{priest.role}</p>
           </div>
-          {priest.portrait && (
-            <Image
-              src={priest.portrait}
-              alt={priest.name}
-              width={400}
-              height={500}
+          {priest.photos.length > 0 && (
+            <PhotoCarousel
+              photos={priest.photos}
+              label="Fotografii cu părintele"
             />
           )}
           <div>
