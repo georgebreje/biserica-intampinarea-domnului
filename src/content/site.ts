@@ -13,6 +13,8 @@ export const nav = [
   ["/", "Acasă"],
   ["/#proiect", "Despre proiect"],
   ["/parintele-paroh", "Părintele paroh"],
+  ["/formular-230", "Redirecționează 3,5%"],
+  ["/#pomelnice", "Pomelnice"],
 ];
 export const legal = [
   ["/politica-de-confidentialitate", "Politica de confidențialitate"],

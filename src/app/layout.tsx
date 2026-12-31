@@ -12,6 +12,7 @@ import { description, legal, nav } from "../content/site";
 import { domain, parish, released } from "../config/parish";
 import "./globals.css";
 import "./story.css";
+import "./forms.css";
 const display = localFont({
   src: [
     {

@@ -432,20 +432,6 @@ footer {
     min-height: 74px;
     gap: 28px;
   }
-  .bar nav,
-  .bar nav.opened {
-    display: flex;
-    position: static;
-    gap: 24px;
-    padding: 0;
-    border: 0;
-  }
-  .bar > .button {
-    margin: 0;
-  }
-  .toggle {
-    display: none;
-  }
   .identity {
     font-size: 25px;
   }
@@ -507,6 +493,22 @@ footer {
   }
   .foot {
     gap: 48px;
+  }
+}
+@media (min-width: 1140px) {
+  .bar nav,
+  .bar nav.opened {
+    display: flex;
+    position: static;
+    gap: 24px;
+    padding: 0;
+    border: 0;
+  }
+  .bar > .button {
+    margin: 0;
+  }
+  .toggle {
+    display: none;
   }
 }
 @media (prefers-reduced-motion: no-preference) {

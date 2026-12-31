@@ -7,6 +7,7 @@ import {
   ScrollText,
   Compass,
   Church,
+  FileText,
 } from "lucide-react";
 import { DonationButton } from "../components/Interaction";
 import ArchitecturalVisionReveal from "../components/ArchitecturalVisionReveal";
@@ -14,9 +15,11 @@ import PriestMottoCarousel from "../components/PriestMottoCarousel";
 import PhotoCarousel from "../components/PhotoCarousel";
 import Foundation from "../components/Foundation";
 import Entrance from "../components/Entrance";
+import PomelnicButton from "../components/PomelnicButton";
 import ContractLink from "../components/ContractLink";
 import { assets, stages } from "../content/site";
 import { domain, parish } from "../config/parish";
+import { formsReady } from "../lib/env";
 export const metadata = domain
   ? { alternates: { canonical: "/" }, openGraph: { url: "/" } }
   : {};
@@ -149,6 +152,33 @@ export default function Home() {
             Vă mulțumim pentru fiecare gând bun, pentru fiecare rugăciune și
             pentru fiecare dar.
           </p>
+        </div>
+      </section>
+      <section id="redirectioneaza" aria-labelledby="titlu-230">
+        <div className="reading">
+          <small className="eyebrow">Formularul 230</small>
+          <h2 id="titlu-230">Redirecționează 3,5% din impozit</h2>
+          <p>
+            Dacă ai venituri din salarii sau pensii, poți direcționa către
+            parohie 3,5% din impozitul pe care îl datorezi deja statului. Nu te
+            costă nimic în plus: completezi și semnezi formularul online, iar
+            parohia îl primește gata completat.
+          </p>
+          <Link className="button" href="/formular-230">
+            <FileText size={17} />
+            Completează formularul 230
+          </Link>
+        </div>
+      </section>
+      <section id="pomelnice" aria-labelledby="titlu-pomelnice">
+        <div className="reading">
+          <small className="eyebrow">Rugăciune și pomenire</small>
+          <h2 id="titlu-pomelnice">Pomelnice</h2>
+          <p>
+            Trimite numele celor dragi, vii și adormiți, pentru a fi pomeniți în
+            rugăciune, împreună cu darul tău pentru biserică.
+          </p>
+          <PomelnicButton ready={formsReady()} />
         </div>
       </section>
       <section id="sponsorizari" aria-labelledby="titlu-sponsorizari">

@@ -5,9 +5,11 @@ export const parish = {
   city: "Oradea",
   county: "Bihor",
   country: "România",
-  legalName: unknown(),
-  fiscalCode: unknown(),
-  legalAddress: unknown(),
+  // Datele juridice sunt cele din contractul de sponsorizare al parohiei.
+  legalName: "Parohia Ortodoxă Română Oradea Nord" as string | null,
+  fiscalCode: "CIF 55866676" as string | null,
+  legalAddress: "Str. Valea Frumoasă nr. 96, Oradea, jud. Bihor" as
+    string | null,
   constructionAddress: unknown(),
   diocese: unknown(),
   phone: unknown(),
@@ -26,12 +28,22 @@ export const parish = {
     mobileHolder: "Preot paroh Sergiu Maxim" as string | null,
     reference: "Donație construcție biserică",
   },
+  // Beneficiarul înscris în formularul ANAF 230.
+  redirect230: {
+    // Anul veniturilor, nu anul depunerii. De actualizat la fiecare campanie.
+    year: 2026,
+    name: "PAROHIA ORTODOXĂ ROMÂNĂ ORADEA NORD",
+    fiscalCode: "55866676",
+    iban: "RO37BTRLRONCRT0DI8589001",
+    percent: 3.5,
+  },
 };
 export const domain = process.env.SITE_URL;
 export const released = Boolean(domain && process.env.SITE_RELEASED === "true");
 export const routes = [
   "",
   "/parintele-paroh",
+  "/formular-230",
   "/informatii-donatii",
   "/politica-cookies",
   "/politica-de-confidentialitate",

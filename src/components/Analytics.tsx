@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import Script from "next/script";
 import { useEffect, useState } from "react";
 import { analytics } from "../config/parish";
@@ -64,6 +65,7 @@ export function CookieSettingsLink() {
 }
 
 export default function Analytics() {
+  const admin = usePathname().startsWith("/admin");
   const [active, setActive] = useState(false);
   const [choice, setChoice] = useState<Choice | null>(null);
   const [open, setOpen] = useState(false);
@@ -102,6 +104,8 @@ export default function Analytics() {
   }
 
   if (!active) return null;
+  // Panoul de administrare conține date personale: fără statistici.
+  if (admin) return null;
   return (
     <>
       {choice === "granted" && (
@@ -118,9 +122,8 @@ export default function Analytics() {
           <p>
             Dorim să folosim Google Analytics pentru a număra vizitele,
             apăsările pe butoanele de donație, copierea IBAN-ului și
-            descărcările contractului.
-            Folosim aceste cookie-uri doar dacă sunteți de acord.{" "}
-            <Link href="/politica-cookies">Detalii</Link>
+            descărcările contractului. Folosim aceste cookie-uri doar dacă
+            sunteți de acord. <Link href="/politica-cookies">Detalii</Link>
           </p>
           <div>
             <button className="secondary" onClick={() => decide("denied")}>
